@@ -35,7 +35,7 @@ jobs:
         run: grep -F "$FILE" SHA256.txt | sha256sum -c -
       - name: Unpack
         run: |
-          case "$FILE" in *.zip) unzip -q "$FILE";; *) tar -xzf "$FILE";; esac
+          case "$FILE" in *.zip) python -m zipfile -e "$FILE" .;; *) tar -xzf "$FILE";; esac
           ls -la "${{ matrix.folder }}"
       - name: Nothing private is inside
         run: python .github/check_game.py "${{ matrix.folder }}" "${VERSION#v}"
