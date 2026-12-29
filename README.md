@@ -6,6 +6,8 @@
 
 ### [Download for Windows or Linux](../../releases/latest)
 
+Also on [itch.io](https://nerd-studio.itch.io/kuchi-veeran).
+
 [What is new](CHANGELOG.md)
 
 - 11 levels, each with a boss at the end
@@ -23,7 +25,7 @@
 
 **Windows 10 or 11 (64-bit):** download the file ending in `Windows.zip`, unpack it and start `KuchiVeeran.exe`.
 Windows may say "Windows protected your PC", because the game has no paid certificate. Choose *More info*, then *Run anyway*.
-Only download the game from this page. `SHA256.txt` lets you check your file.
+Only download the game from this page or our itch.io page. `SHA256.txt` lets you check your file.
 
 **Linux (64-bit):** download the file ending in `Linux.tar.gz`, then:
 
