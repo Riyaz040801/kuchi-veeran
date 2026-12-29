@@ -1,0 +1,46 @@
+# Downloads the games of a release and really starts them on Windows and on Linux.
+# By itself when a release is published. By hand (Actions, Game, Run workflow) also for one that is still a draft.
+name: Game
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+    inputs:
+      version: { description: "Release to test, also a draft", required: true, default: "v1.0.0" }
+permissions: { contents: read }
+jobs:
+  game:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, end: Linux.tar.gz, folder: kuchi-veeran, game: KuchiVeeran.x86_64 }
+          - { os: windows-latest, end: Windows.zip, folder: Kuchi Veeran, game: KuchiVeeran.exe }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions: { contents: write }  # GitHub shows drafts only to those who may write; nothing is written here
+    defaults: { run: { shell: bash } }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - name: Download
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a version like v1.0.0"; exit 1; }
+          grep -q "^## ${VERSION#v} " CHANGELOG.md || { echo "CHANGELOG.md says nothing about it"; exit 1; }
+          FILE="KuchiVeeran-${VERSION#v}-${{ matrix.end }}"; echo "FILE=$FILE" >> "$GITHUB_ENV"
+          gh release download "$VERSION" -p "$FILE" -p SHA256.txt
+      - name: The file is the one that was packed
+        run: grep -F "$FILE" SHA256.txt | sha256sum -c -
+      - name: Unpack
+        run: |
+          case "$FILE" in *.zip) unzip -q "$FILE";; *) tar -xzf "$FILE";; esac
+          ls -la "${{ matrix.folder }}"
+      - name: Nothing private is inside
+        run: python .github/check_game.py "${{ matrix.folder }}" "${VERSION#v}"
+      - name: The game starts and runs
+        run: |
+          timeout 180 "./${{ matrix.folder }}/${{ matrix.game }}" --headless --quit-after 1500 > log.txt 2>&1 || { cat log.txt; exit 1; }
+          cat log.txt
+          ! grep -E "SCRIPT ERROR|Parse Error|Failed to load" log.txt

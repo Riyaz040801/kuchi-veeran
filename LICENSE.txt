@@ -1,23 +1,36 @@
 KUCHI VEERAN
 Copyright (c) 2026 Nerd Studio. All rights reserved.
 
-This covers the game as a whole: its name and logo as used here, characters, story,
-levels, fights, program code, animation, and the way its pictures, music and sounds
-were chosen, changed and put together. It does not cover the parts made by others,
-which are named below and stay under their own licences.
+1. WHAT THIS COVERS
+The game as a whole: its name and logo as used here, characters, story, levels,
+fights, program code, animation, and the way its pictures, music and sounds were
+chosen, changed and put together. Also the Nerd Studio logo and its film, and the
+page the game is offered on, with its pictures. It does not cover the parts made
+by others, which are named below and stay under their own licences.
 
-You may play the game, and you may record, stream and share videos of it, also
-where you earn money with them.
-You may not, without permission from Nerd Studio, sell the game, hand out copies
-of it, change it, or take its pictures, music or sounds out to use them elsewhere.
-Testers may pass on a play test copy where Nerd Studio has said so.
+2. WHAT YOU MAY DO
+- Download and play the game for free, on as many of your own computers as you like.
+- Keep a backup copy for yourself.
+- Record, stream and share videos and pictures of it, also where you earn money
+  with them.
+- Send others the link to the official download page.
+
+3. WHAT YOU MAY NOT DO without permission from Nerd Studio
+- Sell or rent the game, or ask money for getting it.
+- Upload it elsewhere or hand out copies of it.
+- Change it, or publish a changed version.
+- Take its code, pictures, music or sounds out to use them elsewhere.
+- Use the names or logos of Kuchi Veeran or Nerd Studio as if they were yours, or
+  as if Nerd Studio stood behind your work.
+The source code is not public. That the game is free, or is offered on GitHub,
+does not make it open source.
+
+4. THE REST
 Nothing here takes away rights that the law, or the licences below, give you.
 The game comes as it is, without any promise that it is free of faults, as far as
 the law allows this.
 
-
-PICTURES, MUSIC AND SOUNDS
-
+5. PICTURES, MUSIC AND SOUNDS
 Pictures: made by Nerd Studio.
 Music: made by Nerd Studio.
 Sounds: made by Nerd Studio. Some contain short, altered pieces of recordings
